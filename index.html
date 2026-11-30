@@ -38,34 +38,75 @@
       
       <div class="card input-card">
         <div class="qr-tabs">
-          <button class="tab-btn active" data-tab="text">🔗 Link/Chữ</button>
-          <button class="tab-btn" data-tab="wifi">📶 WiFi</button>
-          <button class="tab-btn" data-tab="vcard">📇 Liên hệ</button>
-          <button class="tab-btn" data-tab="email">📧 Email</button>
-          <button class="tab-btn" data-tab="sms">💬 SMS</button>
+          <button class="tab-btn active" data-tab="text" data-i18n="tabText">🔗 Link/Chữ</button>
+          <button class="tab-btn" data-tab="vietqr" data-i18n="tabVietqr">🏦 VietQR</button>
+          <button class="tab-btn" data-tab="wifi" data-i18n="tabWifi">📶 WiFi</button>
+          <button class="tab-btn" data-tab="vcard" data-i18n="tabVcard">📇 Liên hệ</button>
+          <button class="tab-btn" data-tab="phone" data-i18n="tabPhone">📞 Gọi điện</button>
+          <button class="tab-btn" data-tab="email" data-i18n="tabEmail">📧 Email</button>
+          <button class="tab-btn" data-tab="sms" data-i18n="tabSms">💬 SMS</button>
+          <button class="tab-btn" data-tab="geo" data-i18n="tabGeo">📍 Vị trí</button>
+          <button class="tab-btn" data-tab="event" data-i18n="tabEvent">📅 Sự kiện</button>
         </div>
 
         <div class="input-groups">
           <div class="input-group active" id="group-text">
             <input id="textInput" class="qr-input" type="text" data-i18n-placeholder="input" placeholder="Nhập link hoặc nội dung (VD: google.com)" value="https://google.com">
           </div>
+          <div class="input-group" id="group-vietqr">
+            <select id="vietqrBank" class="modern-select"></select>
+            <input id="vietqrAccount" class="qr-input" type="text" inputmode="numeric" data-i18n-placeholder="vietqrAccount" placeholder="Số tài khoản ngân hàng">
+            <input id="vietqrAmount" class="qr-input" type="number" min="0" step="1000" data-i18n-placeholder="vietqrAmount" placeholder="Số tiền VNĐ (tùy chọn)">
+            <input id="vietqrMemo" class="qr-input" type="text" maxlength="99" data-i18n-placeholder="vietqrMemo" placeholder="Nội dung chuyển khoản (tùy chọn)">
+          </div>
           <div class="input-group" id="group-wifi">
-            <input id="wifiSsid" class="qr-input" type="text" placeholder="Tên mạng WiFi (SSID)">
-            <input id="wifiPass" class="qr-input" type="text" placeholder="Mật khẩu WiFi">
+            <input id="wifiSsid" class="qr-input" type="text" data-i18n-placeholder="wifiSsid" placeholder="Tên mạng WiFi (SSID)">
+            <select id="wifiEncryption" class="modern-select">
+              <option value="WPA" data-i18n="wifiWpa">Bảo mật WPA/WPA2</option>
+              <option value="WEP" data-i18n="wifiWep">Bảo mật WEP</option>
+              <option value="nopass" data-i18n="wifiNoPass">Không mật khẩu</option>
+            </select>
+            <input id="wifiPass" class="qr-input" type="text" data-i18n-placeholder="wifiPass" placeholder="Mật khẩu WiFi">
           </div>
           <div class="input-group" id="group-vcard">
-            <input id="vcardName" class="qr-input" type="text" placeholder="Họ và Tên">
-            <input id="vcardPhone" class="qr-input" type="tel" placeholder="Số điện thoại">
-            <input id="vcardEmail" class="qr-input" type="email" placeholder="Email">
+            <input id="vcardName" class="qr-input" type="text" data-i18n-placeholder="vcardName" placeholder="Họ và Tên">
+            <input id="vcardPhone" class="qr-input" type="tel" data-i18n-placeholder="vcardPhone" placeholder="Số điện thoại">
+            <input id="vcardEmail" class="qr-input" type="email" data-i18n-placeholder="vcardEmail" placeholder="Email">
+          </div>
+          <div class="input-group" id="group-phone">
+            <input id="phoneNumber" class="qr-input" type="tel" data-i18n-placeholder="phoneNumber" placeholder="Số điện thoại (VD: 0912345678)">
           </div>
           <div class="input-group" id="group-email">
-            <input id="emailTo" class="qr-input" type="email" placeholder="Email người nhận">
-            <input id="emailSub" class="qr-input" type="text" placeholder="Tiêu đề email">
-            <input id="emailBody" class="qr-input" type="text" placeholder="Nội dung email">
+            <input id="emailTo" class="qr-input" type="email" data-i18n-placeholder="emailTo" placeholder="Email người nhận">
+            <input id="emailSub" class="qr-input" type="text" data-i18n-placeholder="emailSub" placeholder="Tiêu đề email">
+            <input id="emailBody" class="qr-input" type="text" data-i18n-placeholder="emailBody" placeholder="Nội dung email">
           </div>
           <div class="input-group" id="group-sms">
-            <input id="smsPhone" class="qr-input" type="tel" placeholder="Số điện thoại nhận">
-            <input id="smsMsg" class="qr-input" type="text" placeholder="Nội dung tin nhắn">
+            <input id="smsPhone" class="qr-input" type="tel" data-i18n-placeholder="smsPhone" placeholder="Số điện thoại nhận">
+            <input id="smsMsg" class="qr-input" type="text" data-i18n-placeholder="smsMsg" placeholder="Nội dung tin nhắn">
+          </div>
+          <div class="input-group" id="group-geo">
+            <div class="input-row">
+              <input id="geoLat" class="qr-input" type="text" inputmode="decimal" data-i18n-placeholder="geoLat" placeholder="Vĩ độ (VD: 21.0285)">
+              <input id="geoLng" class="qr-input" type="text" inputmode="decimal" data-i18n-placeholder="geoLng" placeholder="Kinh độ (VD: 105.8542)">
+            </div>
+            <input id="geoLabel" class="qr-input" type="text" data-i18n-placeholder="geoLabel" placeholder="Tên địa điểm (tùy chọn)">
+            <button type="button" id="getLocationBtn" class="secondary-btn full-width-btn" data-i18n="getLocation">📍 Lấy vị trí hiện tại</button>
+          </div>
+          <div class="input-group" id="group-event">
+            <input id="eventTitle" class="qr-input" type="text" data-i18n-placeholder="eventTitle" placeholder="Tên sự kiện">
+            <div class="input-row">
+              <div class="field-col">
+                <label class="field-label" for="eventStart" data-i18n="eventStart">Bắt đầu</label>
+                <input id="eventStart" class="qr-input" type="datetime-local">
+              </div>
+              <div class="field-col">
+                <label class="field-label" for="eventEnd" data-i18n="eventEnd">Kết thúc</label>
+                <input id="eventEnd" class="qr-input" type="datetime-local">
+              </div>
+            </div>
+            <input id="eventLocation" class="qr-input" type="text" data-i18n-placeholder="eventLocation" placeholder="Địa điểm (tùy chọn)">
+            <input id="eventDesc" class="qr-input" type="text" data-i18n-placeholder="eventDesc" placeholder="Mô tả sự kiện (tùy chọn)">
           </div>
         </div>
         
@@ -73,7 +114,12 @@
       </div>
 
       <div class="card settings-card">
-        <h3 class="settings-title">⚙️ Tùy chỉnh Nâng cao</h3>
+        <h3 class="settings-title" data-i18n="settingsTitle">⚙️ Tùy chỉnh Nâng cao</h3>
+
+        <div class="presets-section">
+          <div class="presets-label" data-i18n="presetsTitle">✨ Mẫu phối màu nhanh</div>
+          <div id="presetList" class="preset-grid"></div>
+        </div>
         
         <details class="custom-accordion">
           <summary data-i18n="qrColorTitle">🎨 Màu sắc & Kiểu chấm</summary>
@@ -81,11 +127,11 @@
             <div class="flex-row">
               <div class="color-picker-group">
                 <input type="color" id="qrColor1" value="#000000" title="Màu chính">
-                <label>Màu QR</label>
+                <label data-i18n="labelQrColor">Màu QR</label>
               </div>
               <div class="color-picker-group">
                 <input type="color" id="qrColor2" value="#4f46e5" title="Màu Gradient">
-                <label>Gradient</label>
+                <label data-i18n="labelGradient">Gradient</label>
               </div>
               <label class="checkbox-label" style="margin-left: auto;">
                 <input type="checkbox" id="useGradient"> <span data-i18n="useGradient">Bật Gradient</span>
@@ -101,16 +147,46 @@
         </details>
 
         <details class="custom-accordion">
+          <summary data-i18n="eyeStyleTitle">👁️ Tùy chỉnh 3 mắt QR</summary>
+          <div class="accordion-content">
+            <div class="flex-row">
+              <div class="color-picker-group">
+                <input type="color" id="cornerSquareColor" value="#000000" title="Màu khung góc">
+                <label data-i18n="labelEyeFrame">Khung góc</label>
+              </div>
+              <div class="color-picker-group">
+                <input type="color" id="cornerDotColor" value="#4f46e5" title="Màu chấm góc">
+                <label data-i18n="labelEyeDot">Chấm góc</label>
+              </div>
+              <label class="checkbox-label" style="margin-left: auto;">
+                <input type="checkbox" id="useCustomEyeColor"> <span data-i18n="useCustomEyeColor">Màu riêng</span>
+              </label>
+            </div>
+            <div class="flex-row" style="margin-top: 10px;">
+              <select id="cornerSquareStyle" class="modern-select" style="flex: 1; margin-bottom: 0;">
+                <option value="square" data-i18n="eyeSquare">Khung vuông</option>
+                <option value="extra-rounded" data-i18n="eyeRounded">Khung bo tròn</option>
+                <option value="dot" data-i18n="eyeDot">Khung tròn</option>
+              </select>
+              <select id="cornerDotStyle" class="modern-select" style="flex: 1; margin-bottom: 0; margin-left: 10px;">
+                <option value="square" data-i18n="eyeDotSquare">Chấm vuông</option>
+                <option value="dot" data-i18n="eyeDotRound">Chấm tròn</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <details class="custom-accordion">
           <summary data-i18n="bgColorTitle">🔲 Nền, Viền & Bo góc</summary>
           <div class="accordion-content">
             <div class="flex-row">
               <div class="color-picker-group">
                 <input type="color" id="bgColor" value="#ffffff" title="Màu nền">
-                <label>Nền</label>
+                <label data-i18n="labelBg">Nền</label>
               </div>
               <div class="color-picker-group">
                 <input type="color" id="borderColor" value="#4f46e5" title="Màu viền">
-                <label>Viền</label>
+                <label data-i18n="labelBorder">Viền</label>
               </div>
               <label class="checkbox-label" style="margin-left: auto;">
                 <input type="checkbox" id="transparentBg"> <span data-i18n="transparentBg">Nền trong suốt</span>
@@ -120,9 +196,9 @@
             <div class="flex-row" style="margin-top: 10px;">
               <select id="borderSize" class="modern-select" style="flex: 1; margin-bottom: 0;">
                 <option value="0" data-i18n="borderNone">Không viền ngoài</option>
-                <option value="4">Viền mỏng (4px)</option>
-                <option value="8">Viền vừa (8px)</option>
-                <option value="12">Viền dày (12px)</option>
+                <option value="4" data-i18n="borderThin">Viền mỏng (4px)</option>
+                <option value="8" data-i18n="borderMedium">Viền vừa (8px)</option>
+                <option value="12" data-i18n="borderThick">Viền dày (12px)</option>
               </select>
               <select id="radiusSelect" class="modern-select" style="flex: 1; margin-bottom: 0; margin-left: 10px;">
                 <option value="0" data-i18n="cornerSquare">Góc Vuông</option>
@@ -157,7 +233,8 @@
           <button id="downloadBtn" class="download-btn" data-i18n="downloadPng">⬇️ Tải PNG</button>
           <button id="downloadJpgBtn" class="download-btn jpg-btn" data-i18n="downloadJpg">🖼️ Tải JPG</button>
           <button id="downloadSvgBtn" class="download-btn secondary" data-i18n="downloadSvg">📐 Tải SVG</button>
-          <button id="shareBtn" class="download-btn share" data-i18n="shareQr">📤 Chia sẻ</button>
+          <button id="copyBtn" class="download-btn copy-btn" data-i18n="copyQr">📋 Sao chép</button>
+          <button id="shareBtn" class="download-btn share full-span" data-i18n="shareQr">📤 Chia sẻ</button>
         </div>
       </div>
     </div>
