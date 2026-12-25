@@ -1242,7 +1242,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const diff = Math.round((today - tetDay) / 86400000);
       if (diff >= -7 && diff <= 9) return 'tet';
     }
-    if (month === 12 && day >= 1 && day <= 26) return 'noel';
+    if (month === 12 && day >= 1 && day <= 31) return 'noel';
     return null;
   }
 
